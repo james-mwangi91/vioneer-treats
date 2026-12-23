@@ -29,7 +29,7 @@ interface RestaurantConfig {
 }
 
 export const restaurantConfig: RestaurantConfig = {
-  name: 'Vioneer Treats',
+  name: 'Kijiji Bites',
   logo: 'logo.svg',
   tagline: 'Fresh Kenyan meals, cooked daily and ordered in a simple WhatsApp chat.',
 
@@ -67,7 +67,7 @@ export const restaurantConfig: RestaurantConfig = {
   about: {
     heading: 'Good food brings people together',
     story:
-      "At Vioneer Treats, we prepare fresh, flavorful meals inspired by Kenya's rich food culture, using quality ingredients and serving generous portions. Whether you're craving chapati and beef stew, a plate of pilau, or crispy chips masala, we've got something delicious waiting for you.",
+      "At Kijiji Bites, we prepare fresh, flavorful meals inspired by Kenya's rich food culture, using quality ingredients and serving generous portions. Whether you're craving chapati and beef stew, a plate of pilau, or crispy chips masala, we've got something delicious waiting for you.",
     image: 'images/about.webp',
     imageAlt: 'A pot of stew simmering with fresh coriander on top',
     commitments: [

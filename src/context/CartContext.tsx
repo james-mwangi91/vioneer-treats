@@ -11,7 +11,7 @@ import { restaurantConfig as config } from '../config/restaurantConfig'
 import { isAvailable } from '../lib/availability'
 import type { CartLine } from '../types'
 
-const STORAGE_KEY = 'vioneer-treats-cart'
+const STORAGE_KEY = 'kijiji-bites-cart'
 export const MAX_QUANTITY = 50
 
 /** Meal id to quantity. Prices always come from the config, never from storage. */

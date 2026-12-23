@@ -93,7 +93,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const value = useMemo<CartValue>(() => {
     const all = Object.entries(quantities).flatMap(([id, quantity]) => {
       const item = config.menu.find((m) => m.id === id)
-      return item ? [{ item, quantity, lineTotal: item.price * quantity }] : []
+      return item ? [{ item, quantity, lineTotal: (item.price ?? 0) * quantity }] : []
     })
     const lines = all.filter((l) => isAvailable(l.item))
     const subtotal = lines.reduce((sum, l) => sum + l.lineTotal, 0)

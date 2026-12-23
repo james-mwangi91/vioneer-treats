@@ -1,8 +1,10 @@
 import type { Category } from '../types'
 
-export type Filter = 'All Meals' | Category
+export const categories: Category[] = ['Main dishes', 'Accompaniments', 'Snacks']
 
-const filters: Filter[] = ['All Meals', 'Breakfast', 'Lunch', 'Dinner', 'Snacks', 'Drinks']
+export type Filter = 'Full menu' | Category
+
+const filters: Filter[] = ['Full menu', ...categories]
 
 export function CategoryFilter({
   value,
@@ -14,7 +16,7 @@ export function CategoryFilter({
   return (
     <div
       role="group"
-      aria-label="Filter meals"
+      aria-label="Filter menu"
       className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-1"
     >
       {filters.map((f) => (

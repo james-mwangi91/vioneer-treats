@@ -26,7 +26,7 @@ export function MenuCard({ item }: { item: MenuItem }) {
           loading="lazy"
           decoding="async"
           className={`aspect-square w-full object-cover transition duration-500 sm:aspect-[4/3] ${
-            available ? 'group-hover:scale-[1.04]' : 'opacity-60 grayscale'
+            available || item.price === null ? 'group-hover:scale-[1.04]' : 'opacity-60 grayscale'
           }`}
         />
         {item.badge && available && (
@@ -37,29 +37,31 @@ export function MenuCard({ item }: { item: MenuItem }) {
       </div>
 
       <div className="flex flex-1 flex-col p-3 sm:p-5">
-        <h3 className="text-[0.95rem] leading-snug font-extrabold tracking-tight sm:text-lg">
+        <h4 className="text-[0.95rem] leading-snug font-extrabold tracking-tight sm:text-lg">
           {item.name}
-        </h3>
+        </h4>
         <p className="mt-1 text-[0.8125rem] leading-snug text-bark sm:text-sm sm:leading-relaxed">
           {item.description}
         </p>
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 pt-3">
-          <span className="font-extrabold whitespace-nowrap sm:text-lg">
-            {formatKsh(item.price)}
-          </span>
-          <span
-            className={`flex items-center gap-1.5 text-xs font-bold ${available ? 'text-leaf' : 'text-bark'}`}
-          >
+        {item.price !== null && (
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 pt-3">
+            <span className="font-extrabold whitespace-nowrap sm:text-lg">
+              {formatKsh(item.price)}
+            </span>
             <span
-              aria-hidden
-              className={`size-1.5 rounded-full ${available ? 'bg-leaf' : 'bg-bark'}`}
-            />
-            {available ? 'Available' : 'Unavailable'}
-          </span>
-        </div>
+              className={`flex items-center gap-1.5 text-xs font-bold ${available ? 'text-leaf' : 'text-bark'}`}
+            >
+              <span
+                aria-hidden
+                className={`size-1.5 rounded-full ${available ? 'bg-leaf' : 'bg-bark'}`}
+              />
+              {available ? 'Available' : 'Unavailable'}
+            </span>
+          </div>
+        )}
 
-        <div className="mt-3">
+        <div className={item.price === null ? 'mt-auto pt-3' : 'mt-3'}>
           {!available ? (
             <button
               type="button"

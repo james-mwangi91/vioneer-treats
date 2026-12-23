@@ -1,4 +1,4 @@
-export type Category = 'Main dishes' | 'Accompaniments' | 'Snacks'
+export type Category = 'Breakfast' | 'Lunch' | 'Dinner' | 'Snacks' | 'Drinks'
 
 export type Day = 'Sun' | 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat'
 
@@ -7,8 +7,8 @@ export interface MenuItem {
   id: string
   name: string
   description: string
-  /** Price in Kenyan Shillings. Null until it is known; the item cannot be ordered. */
-  price: number | null
+  /** Price in Kenyan Shillings. */
+  price: number
   /** A meal can appear under several filters. */
   categories: Category[]
   /** File in public/images. */

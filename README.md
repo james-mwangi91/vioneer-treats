@@ -1,4 +1,4 @@
-# Kijiji Bites
+# Vioneer Treats
 
 Mobile-first ordering site: browse the daily menu, fill a cart, send the order on WhatsApp.
 Built with React, TypeScript, Vite, Tailwind CSS and Framer Motion.

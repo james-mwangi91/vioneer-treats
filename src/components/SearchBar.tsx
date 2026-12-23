@@ -11,8 +11,8 @@ export function SearchBar({ value, onChange }: { value: string; onChange: (v: st
         type="text"
         inputMode="search"
         enterKeyHint="search"
-        aria-label="Search the menu by name"
-        placeholder="Search the menu"
+        aria-label="Search meals by name"
+        placeholder="Search meals"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="field rounded-full px-12"

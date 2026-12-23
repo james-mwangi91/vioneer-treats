@@ -11,7 +11,7 @@ import { restaurantConfig as config } from '../config/restaurantConfig'
 import { isAvailable } from '../lib/availability'
 import type { CartLine } from '../types'
 
-const STORAGE_KEY = 'kijiji-bites-cart'
+const STORAGE_KEY = 'vioneer-treats-cart'
 export const MAX_QUANTITY = 50
 
 /** Meal id to quantity. Prices always come from the config, never from storage. */
@@ -93,7 +93,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const value = useMemo<CartValue>(() => {
     const all = Object.entries(quantities).flatMap(([id, quantity]) => {
       const item = config.menu.find((m) => m.id === id)
-      return item ? [{ item, quantity, lineTotal: (item.price ?? 0) * quantity }] : []
+      return item ? [{ item, quantity, lineTotal: item.price * quantity }] : []
     })
     const lines = all.filter((l) => isAvailable(l.item))
     const subtotal = lines.reduce((sum, l) => sum + l.lineTotal, 0)

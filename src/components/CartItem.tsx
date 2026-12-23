@@ -24,7 +24,7 @@ export function CartItem({ line, unavailable = false }: { line: CartLine; unavai
             <p className="mt-0.5 text-sm text-bark">
               {unavailable
                 ? `${unavailableReason(item)}. Not included in your order.`
-                : `${formatKsh(item.price ?? 0)} each`}
+                : `${formatKsh(item.price)} each`}
             </p>
           </div>
           <button
